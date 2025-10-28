@@ -4,14 +4,13 @@
 **Goal:** Complete Authentication module & start Basket operations
 
 ### ✅ Completed This Week
-```python
 # MAJOR ACCOMPLISHMENTS
 ✅ test_login_api.py - 15 comprehensive API tests
 ✅ test_login_regression.py - 10 UI element tests  
 ✅ GitHub Actions CI/CD pipeline
 ✅ Docker containerization
 ✅ Allure reporting setup
-```
+
 # 🔄 In Progress Right Now
 # CURRENT TASK: test_login_functional.py
 - [ ] Implement should_be_successful_login() method
