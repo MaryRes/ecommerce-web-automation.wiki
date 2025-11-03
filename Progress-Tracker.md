@@ -9,7 +9,7 @@
 * ✅ test_login_api.py - 15 comprehensive API tests
 * ✅ test_login_regression.py - 10 UI element tests  
 * ✅ test_login_functional.py - 8 functional tests
-* ✅ test_registration.py - 8 functional tests (COMPREHENSIVE!)
+* ✅ test_registration_functional.py - 8 functional tests
 * ✅ test_basket_api.py - 2 basic API tests
 * ✅ GitHub Actions CI/CD pipeline
 * ✅ Docker containerization
@@ -36,7 +36,7 @@
 - [ ] pages/catalog_page.py
 - [ ] pages/product_page.py  
 - [ ] pages/checkout_page.py
-- [ ] pages/main_page.py (if not exists)
+- [ ] pages/main_page.py
 
 
 # ⏳ Ready for Next (E2E Continuation)
