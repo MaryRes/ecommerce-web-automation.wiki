@@ -65,7 +65,7 @@ Product Catalog: 0% complete
 
 # CODE QUALITY
 Flaky Tests: 0% 🎉
-Execution Time: <5 minutes (current suite)
+Execution Time: <10 minutes (current suite)
 Docker Success: 100%
 E2E Readiness: 80% (need page objects)
 
