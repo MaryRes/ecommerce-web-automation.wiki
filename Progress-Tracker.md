@@ -1,96 +1,112 @@
 # 🔄 Progress Tracker
 
-## 🎯 Current Weekly Focus
-**Goal:** Complete Authentication module & start Basket operations
 
-### ✅ Completed This Week
+## 🎯 Current Weekly Focus: E2E ORDER FLOW
+**Goal:** Implement complete end-to-end order scenarios covering guest and logged-in user journeys
+
+### ✅ Recently Completed 
 # MAJOR ACCOMPLISHMENTS
 * ✅ test_login_api.py - 15 comprehensive API tests
 * ✅ test_login_regression.py - 10 UI element tests  
+* ✅ test_login_functional.py - 8 functional tests
+* ✅ test_registration.py - 8 functional tests (COMPREHENSIVE!)
+* ✅ test_basket_api.py - 2 basic API tests
 * ✅ GitHub Actions CI/CD pipeline
 * ✅ Docker containerization
 * ✅ Allure reporting setup
 
-# 🔄 In Progress Right Now
-# CURRENT TASK: test_login_functional.py
-- [ ] Implement should_be_successful_login() method
-- [ ] Implement should_be_invalid_email_message() method
-- [ ] Implement should_be_invalid_password_message() method
-- [ ] Test SQL injection scenario
-- [ ] Verify all 8 functional tests pass
+# TEST COVERAGE SUMMARY
+🔐 Authentication: 100% complete (25+ tests)
+👤 Registration: 100% complete (8 functional tests)  
+🛒 Basket Basics: 40% complete (2 API tests)
+💳 Checkout: 0% complete
+📦 Catalog: 0% complete
+🔍 E2E: 0% complete (NEW FOCUS)
 
-# LEARNING IN PROGRESS
-- [ ] Selenium Page Object Model patterns
-- [ ] Allure step annotations best practices
-- [ ] pytest fixtures optimization
-- [ ] api
+# 🔄 In Progress Right Now (E2E FOCUS)
+# CURRENT E2E TASKS
+- [ ] Create CatalogPage class with navigation methods
+- [ ] Create ProductPage class with add to basket
+- [ ] Create CheckoutPage class with purchase flow
+- [ ] Implement test_order_flow_guest() E2E test
+- [ ] Implement test_logged_in_checkout_address() E2E test
+- [ ] Implement test_out_of_stock_prevents_order() negative test
 
-# ⏳ Ready for Next
-# IMMEDIATE NEXT TASKS
-1. test_basket_operations.py - Add/remove items API
-2. test_basket_operations.py - UI basket interactions  
-3. test_checkout_smoke.py - Basic purchase flow
+# PAGE OBJECTS NEEDED
+- [ ] pages/catalog_page.py
+- [ ] pages/product_page.py  
+- [ ] pages/checkout_page.py
+- [ ] pages/main_page.py (if not exists)
 
-# DEPENDENCIES READY
-- Test data prepared in data_manager
-- API endpoints documented
-- Page objects structure defined
 
-# 📚 Backlog (Future)
-# PHASE 2 PREPARATION
-- test_product_search.py
-- test_catalog_browsing.py  
-- test_user_profile.py
+# ⏳ Ready for Next (E2E Continuation)
+# E2E DEPENDENCIES
+1. Catalog page navigation and product selection
+2. Product page add to basket functionality
+3. Checkout page flow implementation
+4. API helpers for stock management
 
-# TECHNICAL DEBT
-- Refactor common test utilities
-- Improve test data management
-- Add performance benchmarks
+# INFRASTRUCTURE READY
+- Authentication system fully tested ✅
+- Registration system fully tested ✅
+- Basket API access working ✅
+- Test data management in place ✅
+- CI/CD pipeline established ✅
 
-# 🚨 Current Blockers & Questions
-- How does login page display error messages? (UI)
-- What's the exact redirect flow after login?
-- Are there client-side validations before API call?
-
-# TECHNICAL BLOCKERS
-- None currently 🎉
-
-📊 Progress Metrics
-# TEST COVERAGE
-Total Tests: 25+ implemented
-API Coverage: 85% for auth module
-UI Coverage: 60% for auth module  
-Overall Progress: 45% of Phase 1
+## 📊 Progress Metrics
+# TEST COVERAGE BREAKDOWN
+Total Tests: 33+ implemented
+Authentication: 100% complete (25+ tests)
+Registration: 100% complete (8 functional tests)
+Basket: 40% complete (2/5 basic API tests)
+E2E Flows: 0% complete (0/3 tests) - NEW FOCUS
+Checkout: 0% complete
+Product Catalog: 0% complete
 
 # CODE QUALITY
 Flaky Tests: 0% 🎉
-Execution Time: <5 minutes
+Execution Time: <5 minutes (current suite)
 Docker Success: 100%
+E2E Readiness: 80% (need page objects)
 
-🎓 Learning & Insights
-# KEY LEARNINGS THIS WEEK
-- API tests are 5x faster than UI tests
-- Page Object Model makes maintenance easier
-- Allure reports greatly improve debugging
-- Docker ensures consistent test environments
+# 🎓 Learning & Insights
+# KEY ACHIEVEMENTS
+- Solid foundation with authentication and registration
+- API testing patterns established
+- Security testing implemented (XSS, SQL injection)
 
-# SKILLS IMPROVED
-- pytest parameterization
-- Selenium WebDriver patterns
-- GitHub Actions workflows
-- Docker container management
+# AREAS FOR GROWTH
+- E2E test implementation experience needed
+- Page Object Model for multi-page workflows
+- Test data management for complex scenarios
 
-🔮 Next Week Preview
-# NEXT WEEK GOALS
-1. Complete basket operations tests
-2. Implement checkout smoke tests
-3. Start product search functionality
-4. Document test cases in Wiki
+# 🔮 Next Week Preview
+# WEEK GOALS
+1. Complete all 3 E2E critical scenarios
+2. Establish robust Page Object structure for catalog/checkout
+3. Ensure E2E tests run reliably in CI/CD
+4. Document E2E testing patterns
 
 # SUCCESS CRITERIA
-- Phase 1 core critical tests complete
-- Can demo full login→basket→checkout flow
-- All P0 scenarios automated
+- Full guest purchase flow automated
+- Logged-in user checkout working  
+- Stock validation scenario implemented
+- Can demo complete order journey
+
+# 💡 Implementation Priorities
+# PRIORITY ORDER FOR E2E
+1. Basic guest checkout flow (test_order_flow_guest)
+2. Logged-in user flow (test_logged_in_checkout_address) 
+3. Negative scenario (test_out_of_stock_prevents_order)
+4. Then: Basket operations (add/remove items)
+5. Then: Product catalog browsing
+
+# COMPLETED FOUNDATION
+🔐 Authentication: DONE
+👤 Registration: DONE  
+🛒 Basket API: BASIC DONE
+💳 Checkout: NEXT
+📦 Catalog: NEXT
 
 💡 Quick Notes & Ideas
 # TEST IMPROVEMENT IDEAS
@@ -104,5 +120,5 @@ Docker Success: 100%
 - Create troubleshooting guide
 - Add code examples for common patterns
 
-Last Updated: 2025-10-28
-Next Review: 2025-11-04
+Last Updated: 2025-10-04
+Next Review: 2025-11-11
