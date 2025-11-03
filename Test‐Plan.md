@@ -1,33 +1,35 @@
 # 📋 Test Plan: Ecommerce Web Automation
 
-## 🎯 Current Focus: PHASE 1 - Core Critical Features
+## 🎯 Current Focus: PHASE 1 - E2E Critical User Journeys
 
 ### Testing Priority Levels
-- **P0 - Critical**: Login, Add to Cart, Checkout (site cannot function without these)
-- **P1 - High**: Search, Product Pages, User Account (core functionality)  
-- **P2 - Medium**: Filters, Sorting, Basket Operations (UX improvements)
-- **P3 - Low**: Edge cases, Performance (nice to have)
+- **P0 - Critical**: Complete E2E order flow, Login, Checkout (business-critical scenarios)
+- **P1 - High**: Registration, Basket operations, Product catalog (core functionality)  
+- **P2 - Medium**: Search, Filters, Edge cases (UX improvements)
+- **P3 - Low**: Performance, Advanced features (nice to have)
 
 ## 📊 Implementation Roadmap
 
-### 🟢 PHASE 1: CORE CRITICAL (CURRENT FOCUS)
-**Goal:** Ensure basic e-commerce functionality works
+### 🟢 PHASE 1: E2E CRITICAL JOURNEYS (CURRENT FOCUS)
+**Goal:** Automate complete user journeys from catalog to checkout
 
 | Module | Status | Tests | Priority |
 |--------|--------|-------|----------|
-| **Authentication** | 🟢 85% Complete | 17/20 tests | P0 |
+| **E2E Order Flow** | 🔴 0% Complete | 0/3 tests | P0 |
+| **Authentication** | 🟢 100% Complete | 25+ tests | P0 |
+| **User Registration** | 🟢 100% Complete | 8 functional tests | P1 |
 | **Basket Operations** | 🟡 40% Complete | 2/5 tests | P0 |
 | **Checkout Process** | 🔴 0% Complete | 0/8 tests | P0 |
-| **Product Search** | 🔴 0% Complete | 0/6 tests | P1 |
+| **Product Catalog** | 🔴 0% Complete | 0/10 tests | P1 |
 
-### 🟡 PHASE 2: ESSENTIAL FUNCTIONALITY 
-**Goal:** Cover main user features
+### 🟡 PHASE 2: CORE FUNCTIONALITY 
+**Goal:** Cover essential user features
 
 | Module | Status | Tests | Priority |
 |--------|--------|-------|----------|
-| Product Catalog | 🔴 Not Started | 0/10 tests | P1 |
 | User Profile | 🔴 Not Started | 0/7 tests | P1 |
 | Order History | 🔴 Not Started | 0/5 tests | P1 |
+| Search & Filters | 🔴 Not Started | 0/6 tests | P1 |
 
 ### 🔵 PHASE 3: ENHANCEMENTS
 **Goal:** Improve test coverage and reliability
@@ -35,27 +37,42 @@
 | Module | Status | Tests | Priority |
 |--------|--------|-------|----------|
 | Payment Methods | 🔴 Not Started | 0/4 tests | P2 |
-| Shipping Options | 🔴 Not Started | 0/3 tests | P2 |
 | Promotions | 🔴 Not Started | 0/4 tests | P2 |
+| Error Handling | 🔴 Not Started | 0/3 tests | P2 |
+
+## 📋 E2E Test Matrix (PHASE 1 FOCUS)
+
+### 🎯 Critical E2E Scenarios
+| Test Scenario | Type | Priority | Status |
+|---------------|------|----------|---------|
+| **Guest user complete purchase** | E2E | P0 | ⏳ TODO |
+| **Logged-in user checkout with saved address** | E2E | P0 | ⏳ TODO |
+| **Out-of-stock prevents order** | E2E Negative | P0 | ⏳ TODO |
 
 ## 📋 Detailed Module Status
 
-### 🔐 Authentication Module (85% Complete)
+### 🔐 Authentication Module (100% Complete)
 **✅ COMPLETED:**
 - `test_login_api.py` - 15 API tests (success, validation, security, logout)
-- `test_login_regression.py` - 10 UI element tests (forms, fields, buttons)
-
-**🔄 IN PROGRESS:**
+- `test_login_regression.py` - 10 UI element tests
 - `test_login_functional.py` - 8 functional tests (UI flows, error messages)
 
-**⏳ PLANNED:**
-- Password reset functionality
-- Remember me feature
-- Session timeout tests
+### 👤 User Registration Module (100% Complete)
+**✅ COMPLETED:**
+- `test_registration.py` - 8 comprehensive functional tests:
+  - Successful new user registration
+  - Weak password validation
+  - Password mismatch scenarios
+  - Password space trimming (known bug)
+  - Duplicate email prevention
+  - XSS protection in email field
+  - XSS protection in password field
 
 ### 🛒 Basket Module (40% Complete)
 **✅ COMPLETED:**
-- `test_basket.py` - 2 basic API tests (authenticated/anonymous access)
+- `test_basket_api.py` - 2 basic API tests:
+  - Access basket with authenticated session
+  - Access basket without authentication
 
 **⏳ PLANNED:**
 - `test_basket_operations.py` - Add/remove/update items
@@ -69,9 +86,8 @@
 - Guest checkout process
 - Registered user checkout
 - Order confirmation
-- Payment method selection
 
-### 🔍 Product Search (0% Complete)
+### 📦 Product Catalog (0% Complete)
 **⏳ PLANNED:**
 - `test_product_search.py` - Search functionality
 - Product filtering (category, price, brand)
@@ -80,60 +96,65 @@
 
 ## 🧪 Test Execution Strategy
 
-### Smoke Testing (Daily)
+### E2E Testing (Daily Priority)
 ```bash
-pytest -m "smoke" --alluredir=allure-results
+pytest -m "e2e" --alluredir=allure-results
 ```
-Coverage: Login, Add to Cart, Checkout (P0 scenarios)
+Coverage: Complete user journeys
 
-### Regression Testing (Weekly)
+### Functional Testing (Daily)
 ```bash
-pytest --alluredir=allure-results
+pytest -m "functional" --alluredir=allure-results
 ```
-Coverage: All implemented test cases
+Coverage: Login, Registration workflows
 
 ### API Testing (Per Deployment)
 ```bash
 pytest tests/api/ -v --alluredir=allure-results
 ```
+Coverage: Business logic validation
 
-## 🎯 Success Criteria
-### Phase 1 Completion Goals
-
-* All P0 test cases implemented and passing
-* Smoke test suite runs under 10 minutes
-* API coverage >90% for implemented features
-* Allure reporting fully functional
-* Docker integration working correctly
+### 🎯 Success Criteria
+#### Phase 1 Completion Goals
+* All E2E scenarios implemented and passing
+* Complete login→catalog→basket→checkout flow automated
+* Critical negative scenarios covered
+* Page Object structure maintainable
+* CI/CD ready with E2E tests
 
 ### Quality Gates
-* All smoke tests must pass before deployment
-* No critical bugs in core functionality
-* Test execution stability >95%
-* Clear test reports available for review
+* E2E tests must pass before major deployments
+* No critical bugs in order flow
+* Test execution time <15 minutes for E2E suite
+* Clear test reports with screenshots
 
-## 🔄 Next Immediate Actions
-### This Week Focus
-1. Complete test_login_functional.py implementation
-1. Start test_basket_operations.py
-1. Create test_checkout_smoke.py structure
+### 🔄 Next Immediate Actions
+#### This Week Focus (E2E Priority)
+* Implement test_order_flow_guest() E2E test
+* Create necessary Page Objects (CatalogPage, ProductPage, CheckoutPage)
+* Implement test_logged_in_checkout_address()
+* Add test_out_of_stock_prevents_order()
 
 ### Ready to Start
-* Basket add/remove item functionality
-* Basic checkout smoke tests
-* Product search API tests
+* Catalog page interactions
+* Product page add to basket
+* Checkout page flow
+* API helpers for stock management
 
-## 📈 Progress Tracking
-### Current Test Statistics
-* Total Tests Implemented: 25+
-* API Test Coverage: 85% for authentication module
-* UI Test Coverage: 60% for authentication module
-* Overall Progress: 45% of Phase 1 complete
+### 📈 Progress Tracking
+#### Current Test Statistics
+* Total Tests Implemented: 33+
+* Functional Tests: 16 (Login + Registration)
+* API Tests: 17 (Login + Basket)
+* E2E Coverage: 0% (new focus)
+* API Coverage: 85% for implemented features
+* UI Coverage: 80% for implemented features
+* Overall Progress: 55% of Phase 1
 
 ### Test Stability
-* Flaky Tests: 0%
-* Execution Time: <5 minutes for current suite
-* Docker Success Rate: 100%
+Flaky Tests: 0%
+Execution Time: <10 minutes (current suite)
+Docker Success Rate: 100%
 
-Last Updated: 2025-10-28
-Next Review: 2025-11-04
+Last Updated: {{2025-11-04}}
+Next Review: {{2025-11-11}}
