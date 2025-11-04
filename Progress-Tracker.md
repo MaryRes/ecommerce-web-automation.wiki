@@ -4,6 +4,14 @@
 ## 🎯 Current Weekly Focus: E2E ORDER FLOW
 **Goal:** Implement complete end-to-end order scenarios covering guest and logged-in user journeys
 
+### 🚨 CRITICAL BUGS & BLOCKERS
+# HIGH PRIORITY - BLOCKING TEST EXECUTION
+🚨 test_login_with_valid_credentials fails in Docker with 500 error
+- Environment: Docker container
+- Error: HTTP 500 Internal Server Error
+- Impact: Blocks authentication testing in CI/CD
+- Urgency: HIGH - affects core functionality
+
 ### ✅ Recently Completed 
 # MAJOR ACCOMPLISHMENTS
 * ✅ test_login_api.py - 15 comprehensive API tests
