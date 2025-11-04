@@ -94,6 +94,21 @@
 - Product sorting (price, rating, name)
 - Search results display
 
+## 🔄 CI/CD Execution Strategy (PLANNED)
+
+### Test Tiers
+| Tier | Scope | Trigger | Execution Time |
+|------|-------|---------|----------------|
+| **Smoke** | Critical paths only | Push to any branch | ~2 minutes |
+| **Regression** | All implemented tests | PR to main | ~7 minutes |
+| **Full** | Complete suite + reports | Release tags | ~10 minutes |
+
+### Branch Strategy
+- **Feature branches**: Smoke tests + changed component tests
+- **PR to main**: Full regression suite  
+- **Push to main**: Smoke tests only
+- **Release tags**: Complete validation with reports
+
 ## 🧪 Test Execution Strategy
 
 ### E2E Testing (Daily Priority)
