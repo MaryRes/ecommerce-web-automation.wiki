@@ -53,6 +53,24 @@
 🔍 E2E: 0% complete (NEW FOCUS)
 
 # 🔄 In Progress Right Now (E2E FOCUS)
+# DOCKER OPTIMIZATION COMPLETE ✅
+✅ All tests running in Docker with parallel execution
+✅ Automatic retries configured (3 attempts)
+✅ Chrome/Selenium UI testing operational
+✅ CI/CD pipeline with retry mechanism
+
+# NEXT: SMART CI/CD STRATEGY 🎯
+- [ ] Configure tiered test execution in GitHub Actions
+- [ ] Smoke tests only for push to feature branches
+- [ ] Full test suite for PR to main branch
+- [ ] Update Wiki documentation
+- [ ] Add pytest markers for test categories
+
+# PLANNED STRATEGY:
+🐛 Feature branches: Fast feedback (smoke + relevant tests)
+🔀 PR to main: Full regression suite
+🚀 Push to main: Smoke tests only
+📊 Tag/release: Complete test suite + reporting
 
 # BUG INVESTIGATION & PERFORMANCE
 - [ ] Investigate Docker 500 error in login test
@@ -192,6 +210,13 @@ docker-compose up --build                # Rebuild required
 📦 Catalog: NEXT
 
 💡 Quick Notes & Ideas
+# SMART CI/CD IMPLEMENTATION PLAN
+- Use path filters to run only relevant tests
+- Implement conditional execution based on branch/event
+- Add pytest markers: @pytest.mark.smoke, @pytest.mark.regression
+- Configure different retry strategies per test tier
+- Optimize CI time and resource usage
+
 # TEST IMPROVEMENT IDEAS
 - Add screenshot on test failure
 - Implement retry logic for flaky tests
