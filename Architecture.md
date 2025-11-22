@@ -1,4 +1,5 @@
-ecommerce-web-automation/
+```text
+qa-portfolio-project/
 ├── .github/
 │   └── workflows/
 │       ├── full-pipeline.yml      # 🚀 Full CI/CD pipeline
@@ -61,3 +62,4 @@ ecommerce-web-automation/
 ├── requirements.txt           # Python dependencies
 ├── pytest.ini                # Pytest configuration
 └── README.md                 # Project documentation
+```
