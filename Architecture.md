@@ -1,5 +1,5 @@
 ```text
-qa-portfolio-project/
+ecommerce-web-automation/
 ├── .github/
 │   └── workflows/
 │       ├── full-pipeline.yml      # 🚀 Full CI/CD pipeline
